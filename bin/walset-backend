@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# Directory containing wallpapers
+# FIX 1: Removed the leading '/' before $HOME
+WALL_DIR="$HOME/Pictures/Wallpapers"
+
+# Current directory (to cd back to)
+CWD="$(pwd)"
+
+cd "$WALL_DIR" || exit
+
+# Handle spaces in filenames
+IFS=$'\n'
+
+# Grab the user-selected wallpaper
+SELECTED_WALL=$(for a in *.jpg *.png; do echo -en "$a\0icon\x1f$a\n"; done | rofi -dmenu -p "")
+
+# If not empty, pass FULL PATH to walset-backend
+if [ -n "$SELECTED_WALL" ]; then
+  # FIX 2: Added "$HOME/.local/bin/" so it finds the backend script
+  "$HOME/.local/bin/walset-backend" "$WALL_DIR/$SELECTED_WALL"
+fi
+
+# Go back to where you came from
+cd "$CWD" || exit
