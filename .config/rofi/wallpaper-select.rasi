@@ -1,0 +1,80 @@
+/***** Wallpaper Select Theme *****/
+configuration {
+    modi:                        "dmenu";
+    show-icons:                  true;
+    dmenu-display-format:        "{name}";
+}
+
+/* Main Window */
+window {
+    width:                       800px;
+    height:                      500px;
+    border:                      2px;
+    border-radius:               12px;
+    /* Change these colors to match your theme if you want */
+    background-color:            #1e1e2e;
+    border-color:                #89b4fa;
+    text-color:                  #cdd6f4;
+}
+
+/* Input Bar (Search) */
+inputbar {
+    background-color:            transparent;
+    text-color:                  inherit;
+    padding:                     10px;
+    children:                    [ prompt, entry ];
+}
+prompt {
+    padding:                     10px;
+    background-color:            #89b4fa;
+    text-color:                  #1e1e2e;
+    border-radius:               8px;
+    margin:                      0px 10px 0px 0px;
+}
+entry {
+    padding:                     10px;
+    background-color:            #313244;
+    text-color:                  inherit;
+    border-radius:               8px;
+    placeholder:                 "Search Wallpapers...";
+}
+
+/* The Grid of Images */
+listview {
+    lines:                       2;
+    columns:                     4;
+    padding:                     20px;
+    background-color:            transparent;
+    spacing:                     20px;
+}
+
+/* Each Wallpaper Card */
+element {
+    orientation:                 vertical;
+    padding:                     10px;
+    border-radius:               10px;
+    background-color:            transparent;
+    text-color:                  inherit;
+    cursor:                      pointer;
+}
+element selected {
+    background-color:            #45475a;
+    text-color:                  #ffffff;
+    border:                      1px;
+    border-color:                #89b4fa;
+}
+
+/* The Image Thumbnail */
+element-icon {
+    size:                        120px;
+    horizontal-align:            0.5;
+    background-color:            transparent;
+}
+
+/* The Filename Text */
+element-text {
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+    background-color:            transparent;
+    text-color:                  inherit;
+}
